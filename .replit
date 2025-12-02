@@ -4,3 +4,55 @@ expertMode = true
 
 [nix]
 channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+NODE_ENV = "development"
+PORT = "3000"
+FRONTEND_URL = "https://397a4002-d281-4b95-9eef-f1c067bb2c0d-00-kftcqzc4i19p.pike.replit.dev"
+API_URL = "https://397a4002-d281-4b95-9eef-f1c067bb2c0d-00-kftcqzc4i19p.pike.replit.dev"
+JWT_EXPIRE = "15m"
+JWT_REFRESH_EXPIRE = "7d"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = "587"
+EMAIL_FROM = "noreply@vssane.in"
+REDIS_ENABLED = "false"
+NEXT_PUBLIC_API_URL = "https://397a4002-d281-4b95-9eef-f1c067bb2c0d-00-kftcqzc4i19p.pike.replit.dev/api/v1"
+NEXT_PUBLIC_APP_NAME = "V.S Sane & Co Practice Management"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 40747
+externalPort = 3001
